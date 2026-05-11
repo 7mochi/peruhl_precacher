@@ -1,0 +1,38 @@
+name: PeruHL Precacher - Release package
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6.0.2
+      with:
+        fetch-depth: 0
+
+    - name: Install NodeJS
+      uses: actions/setup-node@v6.4.0
+      with:
+        node-version: 20
+    
+    - name: Install node dependencies
+      run: npm install
+    
+    - name: Build PeruHL Precacher packages
+      run: npm run build
+
+    - name: Get package version and commit SHA for artifact naming
+      id: naming
+      run: |
+        echo "version=v$(node -p 'require("./package.json").version')" >> $GITHUB_OUTPUT
+        echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+    - name: Upload PeruHL Precacher package
+      uses: actions/upload-artifact@v7.0.1
+      with:
+        name: peruhl-precacher-${{ steps.naming.outputs.version }}-dev-${{ steps.naming.outputs.sha_short }}
+        path: dist/valve
