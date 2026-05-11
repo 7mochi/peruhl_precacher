@@ -1,0 +1,17 @@
+[en]
+JOIN_ADVERTISEMENT_1 = "Type /sounds to see the list of available sounds."
+JOIN_ADVERTISEMENT_2 = "Type /disable_sounds to disable sounds."
+SOUNDS_LIST_TITLE = "Sound list:"
+SOUNDS_DISABLED = "[Chat Sounds] Sounds disabled for you. Type /enable_sounds to enable them again."
+SOUNDS_ENABLED = "[Chat Sounds] Sounds enabled."
+SOUNDS_ALREADY_DISABLED = "[Chat Sounds] Sounds are already disabled."
+SOUNDS_ALREADY_ENABLED = "[Chat Sounds] Sounds are already enabled."
+
+[es]
+JOIN_ADVERTISEMENT_1 = "Escribe /sounds para ver la lista de sonidos disponibles."
+JOIN_ADVERTISEMENT_2 = "Escribe /disable_sounds para desactivar los sonidos."
+SOUNDS_LIST_TITLE = "Lista de sonidos:"
+SOUNDS_DISABLED = "[Chat Sounds] Sonidos desactivados para ti. Escribe /enable_sounds para activarlos de nuevo."
+SOUNDS_ENABLED = "[Chat Sounds] Sonidos activados."
+SOUNDS_ALREADY_DISABLED = "[Chat Sounds] Los sonidos ya estan desactivados."
+SOUNDS_ALREADY_ENABLED = "[Chat Sounds] Los sonidos ya estan activados."

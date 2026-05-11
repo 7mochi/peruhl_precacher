@@ -1,0 +1,19 @@
+{
+  "compiler": {
+    "dir": "./.compiler",
+    "version": "1.9.0-git5302",
+    "dev": true
+  },
+  "input": {
+    "scripts": "./src/scripts"
+  },
+  "output": {
+    "plugins": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/plugins",
+    "assets": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/",
+    "scripts": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/scripting",
+    "include": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/scripting/include"
+  },
+  "rules": {
+    "flatCompilation": false
+  }
+}

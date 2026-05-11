@@ -1,0 +1,15 @@
+{
+  "name": "peruhl_precacher",
+  "version": "1.0.0",
+  "author": "7mochi",
+  "scripts": {
+    "prepare": "amxxpack install",
+    "build": "amxxpack build",
+    "watch": "amxxpack build --watch",
+    "clean": "rimraf .compiler .thirdparty dist"
+  },
+  "dependencies": {
+    "amxxpack": "^1.5.3",
+    "rimraf": "^6.1.3"
+  }
+}
