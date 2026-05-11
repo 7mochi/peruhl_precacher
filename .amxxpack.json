@@ -8,10 +8,10 @@
     "scripts": "./src/scripts"
   },
   "output": {
-    "plugins": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/plugins",
-    "assets": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/",
-    "scripts": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/scripting",
-    "include": "/media/hdd/LinuxApps/Gameservers/test_server/serverfiles/valve/addons/amxmodx/scripting/include"
+    "plugins": "./valve/addons/amxmodx/plugins",
+    "assets": "./valve/",
+    "scripts": "./valve/addons/amxmodx/scripting",
+    "include": "./valve/addons/amxmodx/scripting/include"  
   },
   "rules": {
     "flatCompilation": false
