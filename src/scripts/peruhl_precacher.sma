@@ -8,7 +8,7 @@
 #include <fakemeta>
 
 #define PLUGIN_NAME  			"PeruHL Precacher (+chat sounds)"
-#define PLUGIN_VERSION 			"1.0.0"
+#define PLUGIN_VERSION 			"1.0.1"
 #define PLUGIN_AUTHOR  			"7mochi"
 
 #define MESSAGE_LENGTH          1024
@@ -138,6 +138,18 @@ public read_ini_file(const szFilepath[]) {
             }
 
             engfunc(EngFunc_PrecacheModel, szModelPath);
+
+            new szModelBase[MAX_RESOURCE_PATH_LENGTH], szPreviewPath[MAX_RESOURCE_PATH_LENGTH];
+            get_file_without_extension(szModelPath, szModelBase, charsmax(szModelBase));
+            format(szPreviewPath, charsmax(szPreviewPath), "%s.bmp", szModelBase);
+
+            if (file_exists(szPreviewPath)) {
+                if (g_iPluginFlags & AMX_FLAG_DEBUG) {
+                    server_print("[DEBUG] %s::read_ini_file() - Precaching model preview ^"%s^"", __BINARY__, szPreviewPath);
+                }
+
+                engfunc(EngFunc_PrecacheGeneric, szPreviewPath);
+            }
         } else {
             server_print("[WARNING] Model file ^"%s^" doesn't exist, not precaching and skipping it.", szModelPath);
         }
@@ -297,4 +309,20 @@ stock get_file_extension(const szFilepath[], szFile[], iMax) {
 	while ((--len >= 0) && (szFilepath[len] != '/') && (szFilepath[len] != '.')) { }
 	copy(szFile, iMax, szFilepath[len + 1]);
 	return;
+}
+
+stock get_file_without_extension(const szFilepath[], szFile[], iMax) {
+	new len = strlen(szFilepath);
+	while ((--len >= 0) && (szFilepath[len] != '/') && (szFilepath[len] != '.')) { }
+
+	if (len < 0 || szFilepath[len] == '/') {
+		copy(szFile, iMax, szFilepath);
+		return;
+	}
+
+	new i;
+	for (i = 0; i < len && i < iMax - 1; i++) {
+		szFile[i] = szFilepath[i];
+	}
+	szFile[i] = EOS;
 }
